@@ -194,8 +194,15 @@ section.fx-soft .card{animation:softIn .8s ease}
   </div>
   <div class="url-row"><input id="photoUrl" type="url" placeholder="Or paste a public image URL…" aria-label="Public image URL"><button class="btn secondary" id="addUrl">Add photo URL</button></div>
   <div class="photo-grid" id="photos"><div class="photo-placeholder">♡<br>Your favourite memories will live here</div></div>
-  <p class="note">Private preview: device photos and uploaded songs are available in this browser on this device only. To make photos and music appear for Mayu too after publishing, add the actual files to your GitHub repository and connect their file paths in the website. For the published site, place image files in an <b>images</b> folder and add their paths in the PHOTO_URLS list near the end of this file, or use public image URLs. Never upload private photos to a public host unless you are comfortable sharing them.</p>
-  <audio id="uploadedAudio" loop></audio>
+  <div class="card" style="margin:24px auto 0;max-width:760px;padding:14px">
+    <div class="eyebrow">A little moving memory · ♡</div>
+    <video controls playsinline preload="metadata" style="width:100%;max-height:520px;border-radius:18px;display:block;background:#090611">
+      <source src="media/mayu-video.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+  </div>
+  <p class="note">The photos, video and Nazm Nazm song in this memory corner are part of this website. Press “Play our song” to listen; browsers may require a tap before music starts. Please remember this GitHub website and its media files are public, so only share photos or videos you are comfortable making public.</p>
+  <audio id="uploadedAudio" src="media/nazm-nazm.mp3" preload="metadata" loop></audio>
 </div></section>
 
 <section id="newyear"><div class="card narrow">
@@ -295,8 +302,8 @@ loadSavedPhotos();
 // 1) Put your image files in a folder named "images" beside this HTML file.
 // 2) Add their relative paths below, for example "images/mayu-and-me.jpg".
 const PHOTO_URLS = [
-  // "images/your-photo-1.jpg",
-  // "images/your-photo-2.jpg"
+  "media/mayu-photo-1.webp",
+  "media/mayu-photo-2.webp"
 ];
 PHOTO_URLS.forEach(path=>addPhotoCard(path,'A memory for Mayu'));
 
